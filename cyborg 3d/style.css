@@ -1,0 +1,210 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+background:black;
+font-family:sans-serif;
+color:white;
+}
+
+#canvas-container{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+}
+
+.overlay{
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:
+translate(-50%,-50%);
+
+text-align:center;
+
+z-index:100;
+}
+
+h1{
+
+font-size:4rem;
+
+color:#00F5FF;
+
+text-shadow:
+0 0 20px #00F5FF;
+
+}
+
+p{
+
+margin-top:20px;
+
+max-width:500px;
+
+line-height:1.7;
+
+}
+
+button{
+
+margin-top:30px;
+
+padding:15px 35px;
+
+border:none;
+
+background:#00F5FF;
+
+cursor:pointer;
+
+border-radius:30px;
+
+font-weight:bold;
+
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:2.2rem;
+}
+
+}
+
+body::before{
+    content:"";
+    position:fixed;
+
+    width:900px;
+    height:900px;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(0,245,255,.12),
+        transparent 70%
+    );
+
+    filter:blur(120px);
+
+    pointer-events:none;
+    z-index:-1;
+}
+
+.overlay h1{
+    font-size:5rem;
+    font-weight:800;
+
+    text-shadow:
+    0 0 20px #00F5FF,
+    0 0 40px #00F5FF,
+    0 0 80px #00F5FF;
+}
+
+.overlay h1 span{
+    display:block;
+
+    font-size:2rem;
+
+    letter-spacing:10px;
+
+    margin-top:10px;
+
+    color:#8A2BE2;
+}
+
+.experience-line{
+
+    margin:25px 0;
+
+    font-size:1rem;
+
+    letter-spacing:6px;
+
+    color:#00F5FF;
+
+    text-transform:uppercase;
+
+    overflow:hidden;
+
+    white-space:nowrap;
+
+    border-right:2px solid #00F5FF;
+
+    width:0;
+
+    animation:
+    typing 4s steps(22,end) infinite,
+    blink .8s infinite;
+
+}
+
+@keyframes typing{
+
+    0%{
+        width:0;
+    }
+
+    40%{
+        width:100%;
+    }
+
+    80%{
+        width:100%;
+    }
+
+    100%{
+        width:0;
+    }
+
+}
+
+@keyframes blink{
+
+    50%{
+        border-color:transparent;
+    }
+
+}
+
+.overlay button{
+
+    background:linear-gradient(
+        135deg,
+        #00F5FF,
+        #8A2BE2
+    );
+
+    color:white;
+
+    transition:.4s;
+}
+
+.overlay button:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 0 20px #00F5FF,
+    0 0 50px #8A2BE2;
+
+}
+
+canvas{
+    display:block;
+}
